@@ -1,24 +1,24 @@
 Markdown
-# 🛡️ Resilience Engine
+# Resilience Engine
 
 > **Built for the Gemma 4 Good Hackathon — Global Resilience + Health & Sciences tracks.**
 
-## 🚨 The Problem
+## The Problem
 When disaster strikes—earthquake, flood, armed conflict—people die from survivable injuries because they have no access to medical knowledge. Existing tools assume reliable internet, English proficiency, and app installation. In active crisis zones, none of those assumptions hold. 
 
 The **Resilience Engine** was built for that exact gap.
 
-## 💡 What It Does
+## What It Does
 Send a WhatsApp message—text, voice note, or photo—and get verified first aid and humanitarian guidance back within seconds, in your native language.
 
 | Input | Pipeline Action | Result |
 | :--- | :--- | :--- |
-| 💬 **Text** | Hybrid RAG search → Gemma 4 reasoning | Response in user's language |
-| 🎙️ **Voice Note** | Gemini Flash transcribes → RAG pipeline | Text + Voice note response |
-| 📸 **Image / Photo** | Gemma Vision analyzes → RAG retrieves protocol | Grounded medical response |
-| 🆘 **SOS Alert** | Detects country code from phone prefix | Instant local emergency dispatch numbers |
+|  **Text** | Hybrid RAG search → Gemma 4 reasoning | Response in user's language |
+|  **Voice Note** | Gemini Flash transcribes → RAG pipeline | Text + Voice note response |
+|  **Image / Photo** | Gemma Vision analyzes → RAG retrieves protocol | Grounded medical response |
+|  **SOS Alert** | Detects country code from phone prefix | Instant local emergency dispatch numbers |
 
-## 📚 Knowledge Base
+##  Knowledge Base
 Grounded in 5 verified humanitarian sources—**6,089 chunks** stored in ChromaDB:
 
 | Source | Pages | Category |
@@ -29,7 +29,7 @@ Grounded in 5 verified humanitarian sources—**6,089 chunks** stored in ChromaD
 | **WHO/WEDC Emergency WASH Notes** | 20 | Water & Sanitation |
 | **US Army Survival Manual FM 21-76** | 233 | Survival |
 
-## 🏗️ Architecture
+##  Architecture
 
 ```text
 WhatsApp message ↓ Twilio webhook → FastAPI (background task)
@@ -53,7 +53,7 @@ WhatsApp message ↓ Twilio webhook → FastAPI (background task)
    + Country emergency numbers (detected from phone prefix)
                            ↓
             Twilio sends text + optional audio
-⚙️ Tech Stack
+ Tech Stack
 LLM (Text + Vision): Gemma 4 31B via Ollama
 
 Audio Transcription: Gemini 2.5 Flash API
@@ -68,7 +68,7 @@ Backend Pipeline: FastAPI + uvicorn
 
 Communication Interface: Twilio Sandbox for WhatsApp
 
-📂 Project Structure
+ Project Structure
 Plaintext
 Resilience Engine/
 ├── data/                         # Raw PDF sources
@@ -80,7 +80,7 @@ Resilience Engine/
 ├── main.py                       # Main FastAPI bot
 ├── emergency_contact.json        # Global emergency numbers DB
 └── requirements.txt
-🚀 Setup & Run
+ Setup & Run
 Prerequisites
 Python 3.10+
 
@@ -126,7 +126,7 @@ Bash
 ngrok http 8000
 Paste your ngrok URL + /bot into the Twilio WhatsApp sandbox webhook field.
 
-🧠 Key Design Decisions
+ Key Design Decisions
 Why WhatsApp: Operates on 2G, works in 180+ countries, and requires no installation. The infrastructure already exists in the hands of the people who need it most.
 
 Why verified handbooks: A wrong answer in a crisis kills. TCCC, Sphere, and IFRC are the exact documents trained doctors carry into conflict zones.
@@ -135,7 +135,7 @@ Why hybrid search: BM25 catches exact acronyms (CAT tourniquet, UXO) that vector
 
 Why background tasks: Twilio webhooks timeout after 15 seconds. RAG queries run as FastAPI background tasks, returning an empty 200 immediately and pushing the reply via Twilio REST when ready.
 
-🛡️ Safety Design
+ Safety Design
 The system is instructed to refuse to answer if the procedure is not in the retrieved context.
 
 Outdated advice (e.g., urine on wounds, sucking snake venom) is explicitly flagged and corrected.
